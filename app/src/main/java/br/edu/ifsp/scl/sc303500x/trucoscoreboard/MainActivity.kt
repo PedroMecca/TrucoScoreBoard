@@ -2,6 +2,7 @@ package br.edu.ifsp.scl.sc303500x.trucoscoreboard
 
 import android.os.Bundle
 import android.widget.Button
+import android.widget.EditText
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -17,6 +18,8 @@ class MainActivity : AppCompatActivity() {
     private var pontosEquipeB = 0
     private var jogoFinalizado = false
 
+    private lateinit var etNomeEquipeA: EditText
+    private lateinit var etNomeEquipeB: EditText
     private lateinit var tvPontosEquipeA: TextView
     private lateinit var tvPontosEquipeB: TextView
     private lateinit var tvAvisoMaoDeOnze: TextView
@@ -39,6 +42,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun inicializarViews() {
+        etNomeEquipeA = findViewById(R.id.etNomeEquipeA)
+        etNomeEquipeB = findViewById(R.id.etNomeEquipeB)
         tvPontosEquipeA = findViewById(R.id.tvPontosEquipeA)
         tvPontosEquipeB = findViewById(R.id.tvPontosEquipeB)
         tvAvisoMaoDeOnze = findViewById(R.id.tvAvisoMaoDeOnze)
@@ -68,10 +73,27 @@ class MainActivity : AppCompatActivity() {
             pontosEquipeB = (pontosEquipeB + pontos).coerceAtMost(PONTUACAO_MAXIMA)
         }
 
+        travarNomesDasEquipes()
         atualizarUI()
         verificarMaoDeOnze()
         verificarFimDeJogo()
     }
+
+    private fun travarNomesDasEquipes() {
+        etNomeEquipeA.isEnabled = false
+        etNomeEquipeB.isEnabled = false
+    }
+
+    private fun destravarNomesDasEquipes() {
+        etNomeEquipeA.isEnabled = true
+        etNomeEquipeB.isEnabled = true
+    }
+
+    private fun nomeEquipeA(): String =
+        etNomeEquipeA.text.toString().trim().ifEmpty { "Equipe A" }
+
+    private fun nomeEquipeB(): String =
+        etNomeEquipeB.text.toString().trim().ifEmpty { "Equipe B" }
 
     private fun verificarMaoDeOnze() {
         val equipeAEmMaoDeOnze = pontosEquipeA == MAO_DE_ONZE
@@ -79,15 +101,15 @@ class MainActivity : AppCompatActivity() {
 
         when {
             equipeAEmMaoDeOnze && equipeBEmMaoDeOnze -> {
-                tvAvisoMaoDeOnze.text = "Mão de 11 para as duas equipes!"
+                tvAvisoMaoDeOnze.text = "Mão de 11 para ${nomeEquipeA()} e ${nomeEquipeB()}!"
                 tvAvisoMaoDeOnze.visibility = TextView.VISIBLE
             }
             equipeAEmMaoDeOnze -> {
-                tvAvisoMaoDeOnze.text = "Equipe A entrou na mão de 11!"
+                tvAvisoMaoDeOnze.text = "${nomeEquipeA()} entrou na mão de 11!"
                 tvAvisoMaoDeOnze.visibility = TextView.VISIBLE
             }
             equipeBEmMaoDeOnze -> {
-                tvAvisoMaoDeOnze.text = "Equipe B entrou na mão de 11!"
+                tvAvisoMaoDeOnze.text = "${nomeEquipeB()} entrou na mão de 11!"
                 tvAvisoMaoDeOnze.visibility = TextView.VISIBLE
             }
             else -> {
@@ -100,7 +122,7 @@ class MainActivity : AppCompatActivity() {
         if (pontosEquipeA >= PONTUACAO_MAXIMA || pontosEquipeB >= PONTUACAO_MAXIMA) {
             jogoFinalizado = true
 
-            val nomeVencedor = if (pontosEquipeA >= PONTUACAO_MAXIMA) "Equipe A" else "Equipe B"
+            val nomeVencedor = if (pontosEquipeA >= PONTUACAO_MAXIMA) nomeEquipeA() else nomeEquipeB()
             tvVencedor.text = "$nomeVencedor venceu a partida!"
             tvVencedor.visibility = TextView.VISIBLE
 
@@ -133,6 +155,7 @@ class MainActivity : AppCompatActivity() {
         tvVencedor.visibility = TextView.GONE
 
         habilitarBotoesDePontuacao()
+        destravarNomesDasEquipes()
         atualizarUI()
     }
 

@@ -69,14 +69,20 @@
         app:layout_constraintEnd_toStartOf="@id/cardEquipeB"
         app:layout_constraintWidth_percent="0.48">
 
-        <TextView
-            android:id="@+id/tvNomeEquipeA"
+        <EditText
+            android:id="@+id/etNomeEquipeA"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Equipe A"
             android:textColor="#FFFFFF"
+            android:textColorHint="#CCFFFFFF"
             android:textSize="20sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:gravity="center"
+            android:inputType="textCapWords"
+            android:maxLength="15"
+            android:hint="Nome da equipe"
+            android:background="@android:color/transparent" />
 
         <TextView
             android:id="@+id/tvPontosEquipeA"
@@ -123,14 +129,20 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintWidth_percent="0.48">
 
-        <TextView
-            android:id="@+id/tvNomeEquipeB"
+        <EditText
+            android:id="@+id/etNomeEquipeB"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Equipe B"
             android:textColor="#FFFFFF"
+            android:textColorHint="#CCFFFFFF"
             android:textSize="20sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:gravity="center"
+            android:inputType="textCapWords"
+            android:maxLength="15"
+            android:hint="Nome da equipe"
+            android:background="@android:color/transparent" />
 
         <TextView
             android:id="@+id/tvPontosEquipeB"
