@@ -17,11 +17,14 @@ class MainActivity : AppCompatActivity() {
     private var pontosEquipeA = 0
     private var pontosEquipeB = 0
     private var jogoFinalizado = false
+    private var partidasVencidasEquipeA = 0
+    private var partidasVencidasEquipeB = 0
 
     private lateinit var etNomeEquipeA: EditText
     private lateinit var etNomeEquipeB: EditText
     private lateinit var tvPontosEquipeA: TextView
     private lateinit var tvPontosEquipeB: TextView
+    private lateinit var tvPlacarPartidas: TextView
     private lateinit var tvAvisoMaoDeOnze: TextView
     private lateinit var tvVencedor: TextView
 
@@ -29,7 +32,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var btnMais3EquipeA: Button
     private lateinit var btnMais1EquipeB: Button
     private lateinit var btnMais3EquipeB: Button
-    private lateinit var btnReiniciar: Button
+    private lateinit var btnNovaMao: Button
+    private lateinit var btnZerarPlacar: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -39,6 +43,7 @@ class MainActivity : AppCompatActivity() {
         inicializarViews()
         configurarListeners()
         atualizarUI()
+        atualizarPlacarDePartidas()
     }
 
     private fun inicializarViews() {
@@ -46,6 +51,7 @@ class MainActivity : AppCompatActivity() {
         etNomeEquipeB = findViewById(R.id.etNomeEquipeB)
         tvPontosEquipeA = findViewById(R.id.tvPontosEquipeA)
         tvPontosEquipeB = findViewById(R.id.tvPontosEquipeB)
+        tvPlacarPartidas = findViewById(R.id.tvPlacarPartidas)
         tvAvisoMaoDeOnze = findViewById(R.id.tvAvisoMaoDeOnze)
         tvVencedor = findViewById(R.id.tvVencedor)
 
@@ -53,7 +59,8 @@ class MainActivity : AppCompatActivity() {
         btnMais3EquipeA = findViewById(R.id.btnMais3EquipeA)
         btnMais1EquipeB = findViewById(R.id.btnMais1EquipeB)
         btnMais3EquipeB = findViewById(R.id.btnMais3EquipeB)
-        btnReiniciar = findViewById(R.id.btnReiniciar)
+        btnNovaMao = findViewById(R.id.btnNovaMao)
+        btnZerarPlacar = findViewById(R.id.btnZerarPlacar)
     }
 
     private fun configurarListeners() {
@@ -61,7 +68,8 @@ class MainActivity : AppCompatActivity() {
         btnMais3EquipeA.setOnClickListener { adicionarPontos(equipe = 'A', pontos = 3) }
         btnMais1EquipeB.setOnClickListener { adicionarPontos(equipe = 'B', pontos = 1) }
         btnMais3EquipeB.setOnClickListener { adicionarPontos(equipe = 'B', pontos = 3) }
-        btnReiniciar.setOnClickListener { reiniciarPartida() }
+        btnNovaMao.setOnClickListener { iniciarNovaMao() }
+        btnZerarPlacar.setOnClickListener { zerarPlacarDePartidas() }
     }
 
     private fun adicionarPontos(equipe: Char, pontos: Int) {
@@ -122,13 +130,22 @@ class MainActivity : AppCompatActivity() {
         if (pontosEquipeA >= PONTUACAO_MAXIMA || pontosEquipeB >= PONTUACAO_MAXIMA) {
             jogoFinalizado = true
 
-            val nomeVencedor = if (pontosEquipeA >= PONTUACAO_MAXIMA) nomeEquipeA() else nomeEquipeB()
+            val equipeAVenceu = pontosEquipeA >= PONTUACAO_MAXIMA
+            val nomeVencedor = if (equipeAVenceu) nomeEquipeA() else nomeEquipeB()
+
+            if (equipeAVenceu) {
+                partidasVencidasEquipeA++
+            } else {
+                partidasVencidasEquipeB++
+            }
+
             tvVencedor.text = "$nomeVencedor venceu a partida!"
             tvVencedor.visibility = TextView.VISIBLE
 
             tvAvisoMaoDeOnze.visibility = TextView.INVISIBLE
 
             desabilitarBotoesDePontuacao()
+            atualizarPlacarDePartidas()
         }
     }
 
@@ -146,7 +163,7 @@ class MainActivity : AppCompatActivity() {
         btnMais3EquipeB.isEnabled = true
     }
 
-    private fun reiniciarPartida() {
+    private fun iniciarNovaMao() {
         pontosEquipeA = 0
         pontosEquipeB = 0
         jogoFinalizado = false
@@ -157,6 +174,17 @@ class MainActivity : AppCompatActivity() {
         habilitarBotoesDePontuacao()
         destravarNomesDasEquipes()
         atualizarUI()
+    }
+
+    private fun zerarPlacarDePartidas() {
+        partidasVencidasEquipeA = 0
+        partidasVencidasEquipeB = 0
+        atualizarPlacarDePartidas()
+        iniciarNovaMao()
+    }
+
+    private fun atualizarPlacarDePartidas() {
+        tvPlacarPartidas.text = "Partidas: $partidasVencidasEquipeA x $partidasVencidasEquipeB"
     }
 
     private fun atualizarUI() {
